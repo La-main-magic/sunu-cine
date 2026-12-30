@@ -1,0 +1,19 @@
+{
+  "name": "cine-salon-2",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Salons privés, chat temps réel et navigateur distant Hyperbeam.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
