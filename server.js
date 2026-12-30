@@ -4,6 +4,7 @@ const http = require("http");
 const { Server } = require("socket.io");
 const { randomBytes } = require("crypto");
 
+
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: true, methods: ["GET", "POST"] } });
@@ -14,6 +15,7 @@ const HB_API = "https://engine.hyperbeam.com/v0";
 
 app.use(express.json({ limit: "20kb" }));
 app.use(express.static("public"));
+
 
 function newCode() { return randomBytes(4).toString("hex").slice(0, 6).toUpperCase(); }
 function cleanName(value) {
