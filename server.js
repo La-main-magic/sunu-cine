@@ -14,7 +14,12 @@ const ROOM_TTL = Math.max(30, Number(process.env.ROOM_TTL_MINUTES || 240)) * 60 
 const HB_API = "https://engine.hyperbeam.com/v0";
 
 app.use(express.json({ limit: "20kb" }));
-app.use(express.static("public"));
+const path = require("path");
+
+app.use(express.static(__dirname));
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
 
 function newCode() { return randomBytes(4).toString("hex").slice(0, 6).toUpperCase(); }
